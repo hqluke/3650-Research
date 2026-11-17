@@ -12,6 +12,7 @@ This repo is the documentation trail for my CS 3650 research project. It has my 
 | [`phase-1/`](phase-1/) | Phase 1: Contextual Research & Diagnostic Usability Audit (due Oct 9, 2026) |
 | [`experiment_design/`](experiment_design/) | Lab 04: Experiment Design & Variable Formulation Plan (due Nov 6, 2026) |
 | [`IA_Mapping/`](IA_Mapping/) | Phase 2: Information Design & IA Mapping (due Nov 6, 2026) |
+| [`empirical_usability/`](empirical_usability/) | Lab 05: Usability Test Protocol & SUS Questionnaire |
 
 Inside `phase-1/`:
 
@@ -52,3 +53,13 @@ Inside `IA_Mapping/`:
 | [`Phase2_IA_Blueprint.md`](IA_Mapping/Phase2_IA_Blueprint.md) | Source for the report |
 | [`Phase2_IA_Blueprint.pdf`](IA_Mapping/Phase2_IA_Blueprint.pdf) | The report I submit, built from the markdown with `build_pdf.py` |
 | [`build_pdf.py`](IA_Mapping/build_pdf.py) | Same accessible PDF build as Phase 1. Needs `pip install markdown pikepdf` and Chrome |
+
+Inside `empirical_usability/`:
+
+| Path | What's in it |
+| --- | --- |
+| [`Usability_Protocol_SUS.md`](empirical_usability/Usability_Protocol_SUS.md) | Source for the Phase 3 test protocol: tasks, screener, moderator script, metrics, the SUS and how it's scored, and the survey accessibility audit |
+| [`usability_logging_sheet.csv`](empirical_usability/usability_logging_sheet.csv) | Blank observation sheet, one row per participant per task |
+| [`audit/`](empirical_usability/audit/) | Evidence for the survey accessibility audit: screenshots of the form's default, focus, and error states, and the Lighthouse report |
+| [`Usability_Protocol_SUS.pdf`](empirical_usability/Usability_Protocol_SUS.pdf) | The protocol I submit, built from the markdown with `build_pdf.py` |
+| [`build_pdf.py`](empirical_usability/build_pdf.py) | Same accessible PDF build as Phase 1. Needs `pip install markdown pikepdf` and Chrome |

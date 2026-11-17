@@ -1,0 +1,11 @@
+Participant_ID,Session_Date,Session_Start,Device,Assistive_Tech,Task_ID,Answer_Key,Participant_Answer,Task_Time_sec,Task_Success_Level,Hint_Given,Hint_Time_sec,Error_Count,Error_Notes,SEQ_Rating,Facial_Expression,Verbalized_Friction,Physical_Hesitation,Posture_Adjustment,Notes
+S1,,,,,T1,,,,,,,,,,,,,,
+S1,,,,,T2,,,,,,,,,,,,,,
+S2,,,,,T1,,,,,,,,,,,,,,
+S2,,,,,T2,,,,,,,,,,,,,,
+S3,,,,,T1,,,,,,,,,,,,,,
+S3,,,,,T2,,,,,,,,,,,,,,
+S4,,,,,T1,,,,,,,,,,,,,,
+S4,,,,,T2,,,,,,,,,,,,,,
+S5,,,,,T1,,,,,,,,,,,,,,
+S5,,,,,T2,,,,,,,,,,,,,,
