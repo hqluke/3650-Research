@@ -1,0 +1,7 @@
+Participant_ID,Session_Date,Session_Start,Device,Assistive_Tech,Task_ID,Answer_Key,Participant_Answer,Task_Time_sec,Task_Success_Level,Hint_Given,Hint_Time_sec,Error_Count,Error_Notes,SEQ_Rating,Facial_Expression,Verbalized_Friction,Physical_Hesitation,Posture_Adjustment,Notes
+S1,,,,,T1,"Valley View, Sat Dec 12, 1:10 PM, Front #1, 18 holes, 2 players",,,,,,,,,,,,,
+S1,,,,,T2,"Cancels Valley View Sat Dec 12 10:20 AM (VV-48213) and says a full refund of $104.00",,,,,,,,,,,,,
+S2,,,,,T1,"Valley View, Sat Dec 12, 1:10 PM, Front #1, 18 holes, 2 players",,,,,,,,,,,,,
+S2,,,,,T2,"Cancels Valley View Sat Dec 12 10:20 AM (VV-48213) and says a full refund of $104.00",,,,,,,,,,,,,
+S3,,,,,T1,"Valley View, Sat Dec 12, 1:10 PM, Front #1, 18 holes, 2 players",,,,,,,,,,,,,
+S3,,,,,T2,"Cancels Valley View Sat Dec 12 10:20 AM (VV-48213) and says a full refund of $104.00",,,,,,,,,,,,,

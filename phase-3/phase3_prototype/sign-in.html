@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in once for both Davis Park and Valley View.">
+  <title>Sign In - Davis County Golf (Prototype)</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="signin.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="site-title"><a href="./">Davis County Golf</a></p>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <div id="site-nav" class="site-nav">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="./">Book a tee time</a></li>
+          <li><a href="my-tee-times.html">My tee times</a></li>
+          <li><a href="rules.html">Rules and policies</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Account" class="nav-account">
+        <ul><li id="account-slot"><a href="sign-in.html" aria-current="page">Sign in</a></li></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="narrow">
+    <p id="hold-notice" class="notice notice-success" hidden></p>
+
+    <section id="view-signin" aria-labelledby="signin-heading">
+      <h1 id="signin-heading" tabindex="-1">Sign in</h1>
+      <p>One account works at Davis Park and Valley View.</p>
+      <p class="hint">This is a practice site. Any email works with the password <code>practice</code>.</p>
+      <form id="signin-form" novalidate>
+        <div id="signin-alert" class="notice notice-error" role="alert" hidden></div>
+        <div class="field">
+          <label for="signin-email">Email</label>
+          <input id="signin-email" name="email" type="email" autocomplete="email" required aria-describedby="signin-email-error">
+          <p id="signin-email-error" class="field-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="signin-password">Password</label>
+          <input id="signin-password" name="password" type="password" autocomplete="current-password" required aria-describedby="signin-password-error">
+          <p id="signin-password-error" class="field-error" aria-live="polite"></p>
+        </div>
+        <p id="signin-status" class="visually-hidden" aria-live="polite"></p>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary"><span class="spinner" aria-hidden="true"></span><span class="label">Sign in</span></button>
+          <a class="btn btn-secondary" href="#create">Create an account</a>
+        </div>
+        <p class="after-actions"><a href="#forgot">Forgot your password?</a></p>
+      </form>
+    </section>
+
+    <section id="view-create" aria-labelledby="create-heading" hidden>
+      <h1 id="create-heading" tabindex="-1">Create an account</h1>
+      <p>One account works at Davis Park and Valley View.</p>
+      <form id="create-form" novalidate>
+        <div class="field">
+          <label for="create-name">Name</label>
+          <input id="create-name" name="name" type="text" autocomplete="name" required aria-describedby="create-name-error">
+          <p id="create-name-error" class="field-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="create-email">Email</label>
+          <input id="create-email" name="email" type="email" autocomplete="email" required aria-describedby="create-email-error">
+          <p id="create-email-error" class="field-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="create-password">Password</label>
+          <input id="create-password" name="password" type="password" autocomplete="new-password" required aria-describedby="create-password-hint create-password-error">
+          <p id="create-password-hint" class="hint">At least 8 characters.</p>
+          <p id="create-password-error" class="field-error" aria-live="polite"></p>
+        </div>
+        <p id="create-status" class="visually-hidden" aria-live="polite"></p>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary"><span class="spinner" aria-hidden="true"></span><span class="label">Create account</span></button>
+        </div>
+        <p class="after-actions">Already have an account? <a href="#signin">Sign in</a></p>
+      </form>
+    </section>
+
+    <section id="view-forgot" aria-labelledby="forgot-heading" hidden>
+      <h1 id="forgot-heading" tabindex="-1">Reset your password</h1>
+      <p>Enter the email you signed up with and we'll send you a link to set a new password.</p>
+      <form id="forgot-form" novalidate>
+        <div class="field">
+          <label for="forgot-email">Email</label>
+          <input id="forgot-email" name="email" type="email" autocomplete="email" required aria-describedby="forgot-email-error">
+          <p id="forgot-email-error" class="field-error" aria-live="polite"></p>
+        </div>
+        <p id="forgot-status" class="visually-hidden" aria-live="polite"></p>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary"><span class="spinner" aria-hidden="true"></span><span class="label">Send reset link</span></button>
+        </div>
+      </form>
+      <div id="forgot-sent" class="notice notice-success" tabindex="-1" hidden></div>
+      <p class="after-actions"><a href="#signin">Back to sign in</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS 3650 Phase 3 prototype by Luke Peterson, with sample tee times. Not affiliated with Davis County or ForeUp.</p>
+    <p><a href="states.html">See every component state</a></p>
+  </footer>
+</body>
+</html>

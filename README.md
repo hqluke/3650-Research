@@ -2,6 +2,10 @@
 
 Luke Peterson, Weber State University, Fall 2026
 
+**Live Phase 3 prototype: https://hqluke.github.io/3650-Research/phase-3/phase3_prototype/**
+
+For a test session, open it with the pinned clock instead: [`?now=2026-12-10T09:30&reset`](https://hqluke.github.io/3650-Research/phase-3/phase3_prototype/?now=2026-12-10T09:30&reset), which also clears anything left from the last session. Add `&controls` to show the hidden controls that make the next payment or cancellation fail, for checking the error states. The source is in [`phase-3/phase3_prototype/`](phase-3/phase3_prototype/).
+
 This repo is the documentation trail for my CS 3650 research project. It has my research protocol, raw field notes, audit evidence, and the reports I build from them. I try to commit raw notes the day I take them. The Phase 1 sessions were on October 9, 2026, and everything was committed the next day.
 
 ### Layout
@@ -13,6 +17,9 @@ This repo is the documentation trail for my CS 3650 research project. It has my 
 | [`experiment_design/`](experiment_design/) | Lab 04: Experiment Design & Variable Formulation Plan (due Nov 6, 2026) |
 | [`IA_Mapping/`](IA_Mapping/) | Phase 2: Information Design & IA Mapping (due Nov 6, 2026) |
 | [`empirical_usability/`](empirical_usability/) | Lab 05: Usability Test Protocol & SUS Questionnaire |
+| [`phase-3/`](phase-3/) | Phase 3: the high-fidelity prototype, Verification Report, design system, accessibility audit, and summative test data (due Dec 4, 2026) |
+
+The research project's three phases map to these folders: Phase 1 is [`phase-1/`](phase-1/), Phase 2 is [`IA_Mapping/`](IA_Mapping/), and Phase 3 is [`phase-3/`](phase-3/).
 
 Inside `phase-1/`:
 
@@ -63,3 +70,26 @@ Inside `empirical_usability/`:
 | [`audit/`](empirical_usability/audit/) | Evidence for the survey accessibility audit: screenshots of the form's default, focus, and error states, and the Lighthouse report |
 | [`Usability_Protocol_SUS.pdf`](empirical_usability/Usability_Protocol_SUS.pdf) | The protocol I submit, built from the markdown with `build_pdf.py` |
 | [`build_pdf.py`](empirical_usability/build_pdf.py) | Same accessible PDF build as Phase 1. Needs `pip install markdown pikepdf` and Chrome |
+
+Inside `phase-3/`:
+
+| Path | What's in it |
+| --- | --- |
+| [`phase3_prototype/`](phase-3/phase3_prototype/) | The prototype's source (HTML, CSS, JavaScript), served by GitHub Pages. Its files are listed below |
+| [`design-system.md`](phase-3/design-system.md) | Color tokens with measured contrast, the type scale, the spacing grid, and layout rules |
+| [`testing/session_checklist.md`](phase-3/testing/session_checklist.md) | Test link, setup and reset steps, and the answer key for each session |
+| [`testing/usability_logging_sheet.csv`](phase-3/testing/usability_logging_sheet.csv) | The Lab 05 logging sheet for S1-S3, with the answer key filled in |
+
+Inside `phase-3/phase3_prototype/`:
+
+| Path | What's in it |
+| --- | --- |
+| [`index.html`](phase-3/phase3_prototype/index.html), [`book.js`](phase-3/phase3_prototype/book.js) | Flow 1: Find a time, Review and pay, Confirmed |
+| [`my-tee-times.html`](phase-3/phase3_prototype/my-tee-times.html), [`trips.js`](phase-3/phase3_prototype/trips.js) | Flow 2: My tee times, Cancel, Cancelled |
+| [`sign-in.html`](phase-3/phase3_prototype/sign-in.html), [`signin.js`](phase-3/phase3_prototype/signin.js) | Sign in (with the tee time held while you do), Create an account, and Forgot password. The practice password is `practice` |
+| [`rules.html`](phase-3/phase3_prototype/rules.html) | Rules and policies, with both courses' cancellation rules side by side |
+| [`states.html`](phase-3/phase3_prototype/states.html) | Every component frozen in each state |
+| [`core.js`](phase-3/phase3_prototype/core.js) | Shared code: courses, the clock, the fake tee sheet and server, the account, tee times, the header, `?reset`, and the hidden `?controls` panel |
+| [`styles.css`](phase-3/phase3_prototype/styles.css) | All styles and design tokens |
+
+To run it locally: `python3 -m http.server 8791 --directory phase-3/phase3_prototype`, then open `http://localhost:8791/?now=2026-12-10T09:30`.

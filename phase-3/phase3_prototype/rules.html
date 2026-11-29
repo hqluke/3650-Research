@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Booking windows, the last tee time of the day, and both courses' cancellation rules side by side.">
+  <title>Rules and Policies - Davis County Golf (Prototype)</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="core.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="site-title"><a href="./">Davis County Golf</a></p>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <div id="site-nav" class="site-nav">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="./">Book a tee time</a></li>
+          <li><a href="my-tee-times.html">My tee times</a></li>
+          <li><a href="rules.html" aria-current="page">Rules and policies</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Account" class="nav-account">
+        <ul><li id="account-slot"><a href="sign-in.html">Sign in</a></li></ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-with-aside">
+    <aside>
+      <nav aria-labelledby="toc-heading">
+        <h2 id="toc-heading">On this page</h2>
+        <ul>
+          <li><a href="#booking-window">When new days open</a></li>
+          <li><a href="#no-times">Why you might not see tee times</a></li>
+          <li><a href="#sunset">Last tee time of the day</a></li>
+          <li><a href="#cancellations">Cancellations</a></li>
+          <li><a href="#season-passes">Season passes</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main id="main">
+      <h1>Rules and policies</h1>
+      <p class="lede">These are the same at Davis Park and Valley View unless a table says otherwise.</p>
+
+      <section id="booking-window" aria-labelledby="h-window">
+        <h2 id="h-window">When new days open</h2>
+        <div class="policy">
+          <table>
+            <thead><tr><th scope="col">Who</th><th scope="col">How far ahead you can book</th></tr></thead>
+            <tbody>
+              <tr><td>2 or more players, 18 holes</td><td>4 days, counting today</td></tr>
+              <tr><td>Everyone else</td><td>3 days, counting today</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Each new day opens at 9 PM.</p>
+      </section>
+
+      <section id="no-times" aria-labelledby="h-none">
+        <h2 id="h-none">Why you might not see tee times</h2>
+        <ul>
+          <li>The day isn't open yet for your group size.</li>
+          <li>Every time that matches your filters is booked.</li>
+          <li>It's past the last tee time of the day.</li>
+        </ul>
+        <p>The tee time list always tells you which one it is and offers the closest search that has times.</p>
+      </section>
+
+      <section id="sunset" aria-labelledby="h-sunset">
+        <h2 id="h-sunset">Last tee time of the day</h2>
+        <p>The list ends 100 minutes before sunset so every group can finish before dark.</p>
+      </section>
+
+      <section id="cancellations" aria-labelledby="h-cancel">
+        <h2 id="h-cancel">Cancellations</h2>
+        <p>The two courses only differ inside the last 2 hours.</p>
+        <div class="policy">
+          <table>
+            <thead><tr><th scope="col">If you cancel</th><th scope="col">Davis Park</th><th scope="col">Valley View</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">12 or more hours before</th><td>Full refund</td><td>Full refund</td></tr>
+              <tr><th scope="row">2 to 12 hours before</th><td>Rain check, full amount</td><td>Rain check, full amount</td></tr>
+              <tr><th scope="row">1 to 2 hours before</th><td>Rain check, full amount</td><td>Nothing back</td></tr>
+              <tr><th scope="row">Under 1 hour</th><td>Rain check, 50%</td><td>Nothing back</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Valley View also gives nothing back for a no-show. Refunds go back to the card you paid with, and rain checks are saved in your account. You can cancel from <a href="my-tee-times.html">My tee times</a>.</p>
+      </section>
+
+      <section id="season-passes" aria-labelledby="h-pass">
+        <h2 id="h-pass">Season passes</h2>
+        <p>If your account has a season pass, check "Use my season pass for my green fee" when you pay. It covers your own green fee. A cart and the rest of your group are the normal price.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>CS 3650 Phase 3 prototype by Luke Peterson, with sample tee times. Not affiliated with Davis County or ForeUp.</p>
+    <p><a href="states.html">See every component state</a></p>
+  </footer>
+</body>
+</html>
