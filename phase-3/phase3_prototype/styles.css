@@ -162,7 +162,7 @@ legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
 .chip input:disabled + span small, .chip.is-disabled > span small { color: var(--disabled-text); }
 .chip:has(input:disabled):hover > span { background: var(--disabled-bg); border-color: var(--disabled-border); }
 
-[aria-invalid="true"] + span, .is-error span { border-color: var(--error); border-width: 2px; }
+[aria-invalid="true"] + span, [role="radiogroup"][aria-invalid="true"] .chip > span, .is-error span { border-color: var(--error); border-width: 2px; }
 .check [aria-invalid="true"] + span::before, .check.is-error > span::before { border-color: var(--error); }
 
 /* ---------- Filters toggle (narrow screens only) ---------- */

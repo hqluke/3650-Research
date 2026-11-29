@@ -360,7 +360,10 @@ function validate(names = Object.keys(RULES)) {
   for (const name of names.filter(n => RULES[n])) {
     const message = RULES[name](v);
     $(`#${name}-error`).textContent = message;
-    for (const input of $$(`[name="${name}"]`, bookingForm)) input.setAttribute('aria-invalid', String(Boolean(message)));
+    // Radio buttons don't support aria-invalid in ARIA 1.2, so a radio group marks its fieldset (role="radiogroup") instead.
+    const inputs = $$(`[name="${name}"]`, bookingForm);
+    const marked = inputs[0].type === 'radio' ? [inputs[0].closest('fieldset')] : inputs;
+    for (const el of marked) el.setAttribute('aria-invalid', String(Boolean(message)));
     if (message) errors.push({ name, message });
   }
   return errors;

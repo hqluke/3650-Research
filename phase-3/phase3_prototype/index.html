@@ -102,7 +102,7 @@
         <p id="results-status" class="visually-hidden" aria-live="polite"></p>
         <ul id="results-list" class="tee-list" aria-labelledby="results-heading"></ul>
         <div id="empty-state" class="empty-state" hidden>
-          <h3 id="empty-title"></h3>
+          <h3 id="empty-title">No tee times</h3>
           <p id="empty-body"></p>
           <div id="empty-actions" class="chip-row"></div>
         </div>
@@ -123,7 +123,7 @@
           <ul></ul>
         </div>
 
-        <fieldset aria-describedby="holes-note">
+        <fieldset role="radiogroup" aria-describedby="holes-note holes-error">
           <legend>Holes</legend>
           <div class="chip-row">
             <label class="chip"><input type="radio" name="holes" value="9"><span>9 holes</span></label>
@@ -144,7 +144,7 @@
           <p id="players-note" class="hint"></p>
         </fieldset>
 
-        <fieldset aria-describedby="cart-error">
+        <fieldset role="radiogroup" aria-describedby="cart-error">
           <legend>Cart</legend>
           <div class="chip-row">
             <label class="chip"><input type="radio" name="cart" value="yes"><span>Yes, add a cart</span></label>
@@ -176,7 +176,7 @@
         </div>
 
         <section class="policy" aria-labelledby="policy-heading">
-          <h2 id="policy-heading"></h2>
+          <h2 id="policy-heading">Cancellation policy</h2>
           <table>
             <thead><tr><th scope="col">If you cancel</th><th scope="col">You get</th></tr></thead>
             <tbody id="policy-rows"></tbody>

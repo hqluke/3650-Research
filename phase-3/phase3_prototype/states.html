@@ -100,8 +100,8 @@
           <tr><th scope="row">Disabled<code>disabled</code></th>
             <td><label class="chip"><input type="radio" disabled><span>4</span></label><p class="hint">"Only 3 of 4 spots are open at this time."</p></td>
             <td><label class="chip date-chip"><input type="radio" disabled><span><b>Mon</b> Nov 9<small>Opens Thu 9 PM</small></span></label></td></tr>
-          <tr><th scope="row">Error<code>aria-invalid="true"</code></th>
-            <td><div class="chip-row"><label class="chip"><input type="radio" aria-invalid="true"><span>Yes, add a cart</span></label><label class="chip"><input type="radio" aria-invalid="true"><span>No, walking</span></label></div>
+          <tr><th scope="row">Error<code>aria-invalid="true"</code> on the <code>role="radiogroup"</code> fieldset</th>
+            <td><fieldset role="radiogroup" aria-invalid="true" aria-label="Cart"><div class="chip-row"><label class="chip"><input type="radio" name="sample-cart"><span>Yes, add a cart</span></label><label class="chip"><input type="radio" name="sample-cart"><span>No, walking</span></label></div></fieldset>
               <p class="field-error">Pick a cart or walking. The course needs to know before you check in.</p></td>
             <td>Not applicable. Closed days can't be picked.</td></tr>
         </tbody>
