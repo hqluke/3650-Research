@@ -1,0 +1,179 @@
+AI LOG - CS 3650 Research Project Phase 3: High-Fidelity Prototype, WCAG 2.1 AA
+Audit, and Summative Testing
+Luke Peterson, Weber State University
+December 2026
+
+Tool: Claude (Opus 5.5) through Claude Code in my terminal, across three sessions:
+November 29 (building the prototype), December 3 (scoring the tests, the audit,
+and the report draft), and December 3-4 (my edits to the report).
+
+I led this phase and used Claude to implement it. I set the scope, made the
+design and research calls, ran the testing and the screen reader audit, and
+reviewed everything Claude produced. Claude wrote the code and the audit
+scripts from my direction. The 3650-hci skill was loaded for each session, so
+Claude had my Phase 1 findings, the Phase 2 IA blueprint and wireframes, the
+Lab 05 protocol, and my writing rules.
+
+
+1. WHAT I DECIDED
+
+- The prototype builds my Phase 2 design: both core flows from the Phase 2 IA
+  blueprint (book a tee time, cancel a tee time), starting from my Case Study
+  02 booking prototype.
+- Scope. Claude first cut the season pass, Create an account, and Forgot
+  password from the Phase 2 wireframes. I asked why and had all three put back.
+  I also had Claude remove the "server speed" test control, which didn't help
+  either flow, and hide the error-trigger panel so participants never see it.
+- Folder layout: the prototype lives in phase-3/phase3_prototype/ instead of
+  outside the phase folder.
+- Hosting on GitHub Pages, and when to commit and push.
+- Participants: S1-S3, two classmates and a 58-year-old family member. I chose
+  to stop at three instead of recruiting more.
+- I ran all three test sessions myself, timed them, filled in the logging
+  sheet, and gave each participant the SUS Google Form.
+- I did the keyboard and Orca screen reader pass myself (section 4).
+- I read the report draft and sent back every change listed in section 5.
+
+
+2. PROMPTS
+
+What I directed Claude to do, in order.
+
+November 29 - building the prototype
+
+- Gave Claude the Phase 3 assignment and had it build both Phase 2 flows from
+  my Case Study 02 prototype: the booking flow, the cancel flow, Sign in,
+  Rules and policies, the component states page, the design system doc, and
+  the test session checklist.
+- Asked how much had changed from the Phase 2 wireframes and why the season
+  pass, Create an account, and Forgot password were missing, then had them put
+  back.
+- Questioned the "server speed" and "next payment" test controls, since
+  neither task tests them. Had the speed control removed and the error
+  triggers hidden behind a URL flag so participants never see them.
+- Had the prototype moved into phase-3/, and had design-system.md and the
+  session checklist rewritten because they read badly.
+- Considered rewriting it in React to cut the JavaScript, and asked what could
+  be removed. Decided neither was worth it.
+- Had Claude commit, turn on GitHub Pages, and run the W3C validator, then
+  had the W3C screenshots redone when the address bar came out blank.
+
+December 3 - test results, audit, and report
+
+- Gave Claude the SUS form export and my logging sheet, plus what S2 and S3
+  said when I showed them the time filters after their sessions. Corrected its
+  read of the data: the long pause was on cancelling (T2), the sessions were in
+  the evening, and S1 did use the filter.
+- Had it verify the form labels with axe before trusting them, write me a
+  keyboard and Orca checklist, and run the rest of the audit.
+- Reported what I found with Orca: pressing Enter on Players, Cart, or the
+  season pass submitted the payment, and Tab skipped the cancellation policy
+  table. Had the Enter bug fixed and retested it myself.
+- Had it draft the report and held off on committing until I'd read it.
+
+December 3-4 - revising the report (section 5)
+
+
+3. CODE GENERATED
+
+Claude wrote the code below from my direction. The booking half of the
+prototype started from my Case Study 02 prototype (see that project's
+AI_Log.txt).
+
+  - phase3_prototype/index.html, book.js: Find a tee time, Review and pay with
+    the season pass, and You're booked.
+  - phase3_prototype/my-tee-times.html, trips.js: My tee times, Cancel, and
+    Tee time cancelled, with the refund for right now and the policy table.
+  - phase3_prototype/sign-in.html, signin.js: Sign in, Create an account, and
+    Forgot password (all fake, nothing is stored on a server).
+  - phase3_prototype/rules.html: Rules and policies.
+  - phase3_prototype/core.js: the fake clock, the fake tee sheet and payments,
+    the &reset link, the hidden ?controls panel, the nav, and the Enter fix
+    (section 4).
+  - phase3_prototype/styles.css: the design tokens, layout, all states, target
+    sizes, and the focus ring.
+  - phase3_prototype/states.html: every component frozen in each state.
+  - audit/scripts/audit.mjs, axe-check.js, measure-targets.js: runs axe-core,
+    measures targets, and lists live regions on 15 screens at 390 and 1280 px,
+    and writes the audit files.
+  - audit/scripts/capture.sh: the screenshots.
+  - testing/score_sus.py: scores the SUS from the form export.
+  - build_pdf.py: builds the tagged PDF that passes PDF/UA-1.
+
+The Enter fix in core.js, added after I found the bug in my Orca pass:
+
+  // Enter on a radio button or checkbox submits its form by default, so a
+  // golfer who pressed Enter to pick 1 player paid for the 2 already picked.
+  // Here Enter picks the choice instead, like Space does.
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter'
+        || !e.target.matches?.('form input[type=radio], form input[type=checkbox]')) return;
+    e.preventDefault();
+    if (e.target.type === 'checkbox' || !e.target.checked) e.target.click();
+  });
+
+Claude also drafted the written docs (the report, testing/results.md,
+design-system.md, the session checklist, and the audit write-ups), which I
+reviewed and revised.
+
+
+4. ACCESSIBILITY TESTING AND FIXES
+
+The audit had two halves. Claude ran the automated half at my direction:
+axe-core, Lighthouse, the W3C Nu checker, Chrome's accessibility tree, and the
+target size script, at 390 and 1280 px. I ran the manual half: both flows with
+only the keyboard and Orca in Firefox, following the checklist.
+
+From my Orca pass:
+
+- Enter on a Players choice, the Cart choices, or the season pass checkbox
+  submitted the payment form. None of the automated tools caught it. I had it
+  fixed so Enter picks the choice like Space does, then retested it with Orca.
+- Tab skipped the cancellation policy table on Review and pay. A table isn't a
+  control, so that's expected, and I confirmed Orca reads it row by row with
+  the Down arrow.
+
+From the automated checks:
+
+- W3C first run: 0 errors, 6 warnings, mostly headings that were empty until
+  JavaScript filled them. Now 0 and 0.
+- The "Back to my tee times" link was 149 x 17 px. Now 44 px tall.
+- Lighthouse layout shift of 0.286 on desktop, brought down to 0.101. Mobile
+  is still 0.253, and the report says so.
+- A missing favicon logged a 404 on every page (Best Practices 96). Now 100.
+
+Final results: 0 axe violations on all 30 runs, Lighthouse accessibility 100,
+W3C 0 errors and 0 warnings, every target at least 44 x 44 except links inside
+a sentence, and every step of my Orca checklist passed.
+
+
+5. MY REVISIONS TO THE REPORT
+
+After reading the draft, I had these changes made:
+
+- Said what Orca is, and that the checklist is meant to cover everything a
+  screen reader user would actually run into.
+- Changed a guess about why S2 and S3 paused to what they actually told me:
+  they were reading around the page.
+- Added the family member to Limitations, and how often each participant
+  golfs to the method.
+- Made every mention of participants rating high to be nice a possibility,
+  not a fact.
+- Rewrote the trade-off in post-mortem 1: two people not using the time filter
+  is a much better trade-off than a booking class that hides times, and the
+  filters could sit right above the list or stay on screen while scrolling.
+- Made the Summary tie each change back to a Phase 1 problem.
+- Cut details that only described old bugs from the audit section, since the
+  fixes have their own table.
+- Dropped a citation I didn't need.
+
+
+6. GENERATIVE AI POLICY
+
+Claude wrote the prototype code, the audit and scoring scripts, and the PDF
+build, and drafted the written docs, all from my direction. My prompts, the
+generated code, and the accessibility work are listed above. The research is
+mine: the design and scope decisions, the test sessions and logged data, the
+Orca pass and the bug it found, and the post-mortem answers. I checked the
+facts in the report against my logging sheet, the SUS export, and the audit
+output, and I take responsibility for what is submitted.

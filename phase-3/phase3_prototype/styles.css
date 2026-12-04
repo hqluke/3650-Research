@@ -380,5 +380,5 @@ code { font-family: ui-monospace, monospace; font-size: 0.9375em; background: va
 }
 @media (max-width: 899px) { .page-with-aside aside { margin-bottom: 24px; padding: 12px 16px; background: var(--surface); border-radius: var(--radius); } }
 .after-actions { margin-top: 16px; }
-.after-actions a { display: inline-flex; align-items: center; min-height: 44px; }
+.after-actions a, .back-link a { display: inline-flex; align-items: center; min-height: 44px; }
 .field .hint { margin: 6px 0 0; }

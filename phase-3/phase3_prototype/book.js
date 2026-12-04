@@ -139,11 +139,14 @@ async function runSearch() {
   const id = ++searchId;
   const list = $('#results-list');
   list.setAttribute('aria-busy', 'true');
+  // The sunset note doesn't need the server, so it goes up right away, and the loading text fills the
+  // same lines the results will, so the list doesn't jump down when they arrive.
+  renderSunset(state.search.day);
   // Only show the skeleton if the answer takes longer than 100 ms, so fast loads don't flash.
   const skeletonTimer = setTimeout(() => {
     $('#empty-state').hidden = true;
     $('#results-summary').textContent = `Loading tee times for ${fmtLongDay(state.search.day)}...`;
-    $('#results-by-course').textContent = '';
+    $('#results-by-course').textContent = `Checking ${COURSES.filter(c => state.search.courses.includes(c.id)).map(c => c.name).join(' and ')}.`;
     list.innerHTML = '<li class="tee-skeleton" aria-hidden="true"></li>'.repeat(4);
   }, 100);
   const announceTimer = setTimeout(() => { $('#results-status').textContent = 'Loading tee times...'; }, 1000);
@@ -156,9 +159,12 @@ async function runSearch() {
   renderResults(s, results);
 }
 
+function renderSunset(day) {
+  $('#sunset-note').textContent = `Tee times end at ${fmtTime(lastTeeTime(day))}, 100 minutes before sunset (${fmtTime(sunset(day))}), so every group can finish before dark.`;
+}
+
 function renderResults(s, results) {
-  const last = lastTeeTime(s.day);
-  $('#sunset-note').textContent = `Tee times end at ${fmtTime(last)}, 100 minutes before sunset (${fmtTime(sunset(s.day))}), so every group can finish before dark.`;
+  renderSunset(s.day);
   $('#results-list').innerHTML = results.map(teeCard).join('');
   $('#empty-state').hidden = results.length > 0;
 

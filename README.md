@@ -4,6 +4,8 @@ Luke Peterson, Weber State University, Fall 2026
 
 **Live Phase 3 prototype: https://hqluke.github.io/3650-Research/phase-3/phase3_prototype/**
 
+**Phase 3 Verification Report: [`phase-3/Phase3_Verification_Report.pdf`](phase-3/Phase3_Verification_Report.pdf)**
+
 For a test session, open it with the pinned clock instead: [`?now=2026-12-10T09:30&reset`](https://hqluke.github.io/3650-Research/phase-3/phase3_prototype/?now=2026-12-10T09:30&reset), which also clears anything left from the last session. Add `&controls` to show the hidden controls that make the next payment or cancellation fail, for checking the error states. The source is in [`phase-3/phase3_prototype/`](phase-3/phase3_prototype/).
 
 This repo is the documentation trail for my CS 3650 research project. It has my research protocol, raw field notes, audit evidence, and the reports I build from them. I try to commit raw notes the day I take them. The Phase 1 sessions were on October 9, 2026, and everything was committed the next day.
@@ -78,7 +80,14 @@ Inside `phase-3/`:
 | [`phase3_prototype/`](phase-3/phase3_prototype/) | The prototype's source (HTML, CSS, JavaScript), served by GitHub Pages. Its files are listed below |
 | [`design-system.md`](phase-3/design-system.md) | Color tokens with measured contrast, the type scale, the spacing grid, and layout rules |
 | [`testing/session_checklist.md`](phase-3/testing/session_checklist.md) | Test link, setup and reset steps, and the answer key for each session |
-| [`testing/usability_logging_sheet.csv`](phase-3/testing/usability_logging_sheet.csv) | The Lab 05 logging sheet for S1-S3, with the answer key filled in |
+| [`testing/usability_logging_sheet.csv`](phase-3/testing/usability_logging_sheet.csv) | The Lab 05 logging sheet for S1-S3, filled in from the sessions on December 2 and 3 |
+| [`testing/sus_responses.csv`](phase-3/testing/sus_responses.csv), [`testing/score_sus.py`](phase-3/testing/score_sus.py) | The SUS form export and the script that scores it |
+| [`testing/results.md`](phase-3/testing/results.md) | Scored results, the comparison to Phase 1, and what I saw in the sessions |
+| [`audit/`](phase-3/audit/README.md) | WCAG 2.1 AA and W3C evidence: axe results, target sizes, live regions, Lighthouse, the keyboard and Orca checklist, screenshots, and the scripts that make them |
+| [`Phase3_Verification_Report.md`](phase-3/Phase3_Verification_Report.md) | Source for the report |
+| [`Phase3_Verification_Report.pdf`](phase-3/Phase3_Verification_Report.pdf) | The report I submit, built from the markdown with `build_pdf.py` |
+| [`AI_Log.txt`](phase-3/AI_Log.txt) | GenAI log: my prompts, the code Claude generated, the accessibility fixes, and what I did myself |
+| [`build_pdf.py`](phase-3/build_pdf.py) | Same accessible PDF build as Phase 1. Needs `pip install markdown pikepdf` and Chrome |
 
 Inside `phase-3/phase3_prototype/`:
 

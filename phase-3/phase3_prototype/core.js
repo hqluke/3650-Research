@@ -69,6 +69,14 @@ if (params.has('reset')) {
   history.replaceState(history.state, '', `${location.pathname}${params.size ? `?${params}` : ''}${location.hash}`);
 }
 
+// Enter on a radio button or checkbox submits its form by default, so a golfer who pressed Enter to pick
+// 1 player paid for the 2 already picked. Here Enter picks the choice instead, like Space does.
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.matches?.('form input[type=radio], form input[type=checkbox]')) return;
+  e.preventDefault();
+  if (e.target.type === 'checkbox' || !e.target.checked) e.target.click();
+});
+
 // ?now=2026-12-03T09:30 pins the clock so test sessions and screenshots are repeatable.
 // The pin is kept for the rest of the tab, so links between pages don't need to carry it.
 const NOW_RE = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
